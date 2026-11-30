@@ -41,7 +41,7 @@ const PAGINA = {
     eyebrow: 'Poefs',
     titel: 'Marokkaanse Berber poefs',
     gids: { to: '/berber-poef', tekst: 'Wol, boucherouite of kelim: wat is het verschil?' },
-    intro: `Een Berber poef is een vloerpoef die met de hand geknoopt is uit een vintage Marokkaans Berberkleed. Hier vind je er ${aantal('poufs')}, gemaakt van oude Berberwol, boucherouite of kelim. Omdat elk kleed anders is, bestaat elke poef maar één keer: wat je op de foto ziet, is precies wat je ontvangt. We versturen ze standaard ongevuld, als hoes met rits, zodat je hem zelf zo stevig vult als je wil — of je kiest gevuld, voor € 9 extra.`,
+    intro: `Een Berber poef is een vloerpoef die met de hand geknoopt is uit een vintage Marokkaans Berberkleed. Hier vind je er ${aantal('poufs')}, gemaakt van oude Berberwol, boucherouite of kelim. Omdat elk kleed anders is, bestaat elke poef maar één keer: wat je op de foto ziet, is precies wat je ontvangt. We versturen ze standaard ongevuld, als hoes met rits, zodat je hem zelf zo stevig vult als je wil — of je kiest gevuld, voor € 9 extra (levering in België en Nederland).`,
   },
   kussens: {
     seo: {
@@ -72,7 +72,7 @@ const PAGINA_EN = {
     eyebrow: 'Poufs',
     titel: 'Moroccan Berber poufs',
     gids: { to: '/berber-poef', tekst: 'Wool, boucherouite or kilim: what’s the difference?' },
-    intro: `${aantal('poufs')} vintage poufs, each hand-knotted from an old Berber rug, boucherouite or kilim from Morocco. Because every rug is different, every pouf exists only once: what you see in the photo is exactly what you receive. We ship them unfilled by default, as a cover with a zip, so you can fill it as firmly as you like — or choose filled, for € 9 extra.`,
+    intro: `${aantal('poufs')} vintage poufs, each hand-knotted from an old Berber rug, boucherouite or kilim from Morocco. Because every rug is different, every pouf exists only once: what you see in the photo is exactly what you receive. We ship them unfilled by default, as a cover with a zip, so you can fill it as firmly as you like — or choose filled, for € 9 extra (delivery in Belgium and the Netherlands).`,
   },
   kussens: {
     seo: {
@@ -121,13 +121,13 @@ function poefFaq(en) {
   const verz = formatPrice(shop.shippingCost)
   return en ? [
     { q: 'How big is a Moroccan pouf?', a: `Our poufs measure ${poefMaat}. Every pouf is made from a different rug, so the pattern differs, but the size is the same.` },
-    { q: 'Is the pouf delivered filled?', a: `By default you receive it unfilled, as a cover with a zip; you fill it with about 100 litres of filling. Prefer it filled? Choose "Filled" on the product page for ${vul} extra.` },
+    { q: 'Is the pouf delivered filled?', a: `By default you receive it unfilled, as a cover with a zip; you fill it with about 100 litres of filling. Prefer it filled? Choose "Filled" on the product page for ${vul} extra — for delivery in Belgium and the Netherlands only.` },
     { q: 'How much does a Berber pouf cost?', a: `Between ${prijs} including VAT, depending on the rug it was made from. Filled costs ${vul} extra.` },
     { q: 'How fast is delivery, and can I return it?', a: `We ship within 2–4 working days for ${verz} per order within the EU; delivery in the province of Antwerp is free. You have ${shop.returnDays} days to return it.` },
     { q: 'Is every pouf really one of a kind?', a: 'Yes. Each pouf is hand-knotted from a single vintage Berber rug, boucherouite or kilim. What you see in the photo is exactly the pouf you receive, and once it is sold it will not come back.' },
   ] : [
     { q: 'Hoe groot is een Marokkaanse poef?', a: `Onze poefs meten ${poefMaat}. Elke poef is van een ander kleed gemaakt, dus het patroon verschilt, maar de maat is dezelfde.` },
-    { q: 'Wordt de poef gevuld geleverd?', a: `Standaard krijg je hem ongevuld, als hoes met rits; je vult hem zelf met ongeveer 100 liter vulling. Liever gevuld? Kies op de productpagina "Gevuld", voor ${vul} extra.` },
+    { q: 'Wordt de poef gevuld geleverd?', a: `Standaard krijg je hem ongevuld, als hoes met rits; je vult hem zelf met ongeveer 100 liter vulling. Liever gevuld? Kies op de productpagina "Gevuld", voor ${vul} extra — alleen bij levering in België en Nederland.` },
     { q: 'Wat kost een Berber poef?', a: `Tussen ${prijs} inclusief btw, afhankelijk van het kleed waar hij van gemaakt is. Gevuld kost ${vul} extra.` },
     { q: 'Hoe snel is hij in huis, en kan ik hem terugsturen?', a: `We versturen binnen 2–4 werkdagen, voor ${verz} per bestelling binnen de EU; in de provincie Antwerpen leveren we gratis. Je hebt ${shop.returnDays} dagen bedenktijd.` },
     { q: 'Is elke poef echt uniek?', a: 'Ja. Elke poef is met de hand geknoopt uit één vintage Berberkleed, boucherouite of kelim. Wat je op de foto ziet, is precies de poef die je ontvangt, en is hij verkocht, dan komt hij niet terug.' },
@@ -212,7 +212,7 @@ export default function Shop({ soort }) {
           <ul className="kort reveal" data-delay="3">
             <li><b>{t('Afmeting', 'Size')}</b>{poefMaat}</li>
             <li><b>{t('Prijs', 'Price')}</b>{formatPrice(poefPrijs.min)}–{formatPrice(poefPrijs.max)}</li>
-            <li><b>{t('Vulling', 'Filling')}</b>{t(`Ongevuld, of gevuld + ${formatPrice(shop.vulPrijs)}`, `Unfilled, or filled + ${formatPrice(shop.vulPrijs)}`)}</li>
+            <li><b>{t('Vulling', 'Filling')}</b>{t(`Ongevuld, of gevuld + ${formatPrice(shop.vulPrijs)} (BE/NL)`, `Unfilled, or filled + ${formatPrice(shop.vulPrijs)} (BE/NL)`)}</li>
             <li><b>{t('Levering', 'Delivery')}</b>{t(`${formatPrice(shop.shippingCost)} in de EU · gratis in prov. Antwerpen`, `${formatPrice(shop.shippingCost)} in the EU · free in Antwerp province`)}</li>
             <li><b>{t('Retour', 'Returns')}</b>{t(`${shop.returnDays} dagen bedenktijd`, `${shop.returnDays} days`)}</li>
           </ul>
