@@ -108,7 +108,7 @@ export default function Vulcalculator() {
           <p className="notice reveal" style={{ maxWidth: 700 }}>
             {t('Welke vulling kies je, en hoe krijg je hem strak?', 'Which filling should you choose, and how do you get it firm?')}{' '}
             <Link to="/poef-vullen" className="link-underline">{t('Lees de gids over poef vullen', 'Read the guide to filling a pouf')}</Link>.{' '}
-            {t(`Liever niet zelf vullen? Elke Berber poef in onze winkel kun je gevuld bestellen voor ${formatPrice(shop.vulPrijs)} extra.`, `Rather not fill it yourself? Every Berber pouf in our shop can be ordered filled for ${formatPrice(shop.vulPrijs)} extra.`)}{' '}
+            {t(`Liever niet zelf vullen? Elke Berber poef in onze winkel kun je gevuld bestellen voor ${formatPrice(shop.vulPrijs)} extra, bij levering in België of Nederland.`, `Rather not fill it yourself? Every Berber pouf in our shop can be ordered filled for ${formatPrice(shop.vulPrijs)} extra, for delivery in Belgium or the Netherlands.`)}{' '}
             <Link to="/poefs" className="link-underline">{t('Bekijk de Berber poefs', 'Browse the Berber poufs')}</Link>.
           </p>
         </div>

@@ -18,9 +18,9 @@ export const gidsen = [
   {
     slug: 'poef-vullen',
     eyebrow: 'Gids',
-    titel: 'Poef vullen: welke vulling en hoeveel?',
-    seoTitel: 'Marokkaanse poef vullen: welke vulling en hoeveel?',
-    description: 'Een Marokkaanse poef van 60 × 60 × 20 cm vullen? Reken op ongeveer 100 liter vulling. Welke poefvulling het best werkt en hoe je hem strak krijgt.',
+    titel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
+    seoTitel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
+    description: 'Welke vulling voor je poef? Schuimvlokken, fiberfill, textiel of vulkorrels vergeleken: wat het stevigst is, hoeveel liter je nodig hebt (± 100 l) en waar je poefvulling koopt.',
     intro: 'Voor een Marokkaanse poef van 60 × 60 × 20 cm heb je ongeveer 100 liter vulling nodig. De beste vulling is een mix: textielresten of oude kussens onderin voor gewicht, en schuimvlokken of een oud dekbed bovenaan voor zitcomfort. Onze poefs komen standaard ongevuld bij je aan, als hoes met rits — of je bestelt ze gevuld, voor € 9 extra (levering in België en Nederland).',
     secties: [
       {
@@ -37,10 +37,21 @@ export const gidsen = [
         lijst: [
           'Textielresten en oude kleding — gratis en zwaar, dus de poef staat stevig. Ideaal als basis onderin.',
           'Oude kussens, dekbedden of plaids — vullen snel veel volume en blijven zacht.',
-          'Schuimvlokken — licht en veerkrachtig, en houden goed hun vorm. Te koop per zak bij stoffeer- en schuimwinkels.',
+          'Schuimvlokken (polyethervlokken) — veerkrachtig en stevig, en ze houden goed hun vorm. De meest gebruikte poefvulling; te koop per zak bij stoffeer- en schuimwinkels.',
+          'Fiberfill (holle polyestervezel) — zacht en licht, maar drukt sneller in dan schuimvlokken. Fijn als bovenlaag, minder geschikt als enige vulling.',
           'Vulkorrels (EPS-parels) — heel licht en vormbaar, zoals in een zitzak. Doe ze eerst in een binnenzak, anders krijg je ze nooit meer uit de wol.',
+          'Een binnenkussen op maat (60 × 60 × 20 cm) — een kant-en-klare binnenzak, meestal met schuimvlokken gevuld. Het netst, maar ook de duurste oplossing.',
           'Een combinatie — bijvoorbeeld textiel onderin voor gewicht, en een zachter laagje bovenaan om op te zitten.',
         ],
+      },
+      {
+        h: 'Wat is de stevigste vulling voor een poef?',
+        p: ['Textiel en schuimvlokken geven de stevigste poef: textiel is zwaar en zakt nauwelijks in, schuimvlokken veren terug. Fiberfill, oude kussens en vulkorrels zijn zachter en geven meer mee als je erop zit. Wil je een poef die als krukje of bijzettafel dient, kies dan voor textiel of schuimvlokken, en vul strak.'],
+      },
+      {
+        h: 'Waar koop je poefvulling?',
+        p: ['Schuimvlokken en fiberfill koop je per zak bij schuim- en stoffeerwinkels, in de winkel of online; vulkorrels vind je ook bij hobby- en zitzakwinkels. Kijk bij het bestellen naar het aantal liter per zak, niet naar het gewicht: voor één poef van 60 × 60 × 20 cm heb je ongeveer 100 liter nodig. Met de calculator reken je uit hoeveel zakken dat zijn.'],
+        link: { to: '/poefvulling-berekenen', tekst: 'Poefvulling berekenen' },
       },
       {
         h: 'Zo vul je je poef, stap voor stap',

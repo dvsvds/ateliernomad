@@ -30,10 +30,21 @@ export const gidsenEn = [
         lijst: [
           'Fabric scraps and old clothes — free and heavy, so the pouf stands firmly. Ideal as a base at the bottom.',
           'Old pillows, duvets or throws — fill a lot of volume quickly and stay soft.',
-          'Foam chips — light and springy, and they hold their shape well. Sold by the bag at upholstery and foam shops.',
+          'Foam chips (polyether flakes) — springy and firm, and they hold their shape well. The most common pouf filling; sold by the bag at upholstery and foam shops.',
+          'Fibrefill (hollow polyester fibre) — soft and light, but it compresses faster than foam chips. Nice as a top layer, less suited as the only filling.',
           'Polystyrene beads (EPS beads) — very light and mouldable, like in a beanbag. Put them in an inner bag first, or you will never get them out of the wool again.',
+          'A made-to-measure insert (60 × 60 × 20 cm) — a ready-made inner cushion, usually filled with foam chips. The neatest option, but also the most expensive.',
           'A combination — for example fabric at the bottom for weight, and a softer layer on top to sit on.',
         ],
+      },
+      {
+        h: 'What is the firmest filling for a pouf?',
+        p: ['Fabric and foam chips make the firmest pouf: fabric is heavy and hardly settles, foam chips spring back. Fibrefill, old pillows and polystyrene beads are softer and give more when you sit on them. If your pouf will double as a stool or side table, choose fabric or foam chips, and fill it tightly.'],
+      },
+      {
+        h: 'Where to buy pouf filling',
+        p: ['Foam chips and fibrefill are sold by the bag at foam and upholstery shops, in store or online; polystyrene beads are also sold at craft and beanbag shops. When ordering, look at the litres per bag rather than the weight: one 60 × 60 × 20 cm pouf takes about 100 litres. The calculator works out how many bags that is.'],
+        link: { to: '/en/pouf-filling-calculator', tekst: 'Pouf filling calculator' },
       },
       {
         h: 'How to fill your pouf, step by step',

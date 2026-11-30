@@ -1,4 +1,4 @@
-# Sitemap-snapshot authentiekevloerkleden.nl — 2026-11-17 — 299 URL's (bron: https://authentiekevloerkleden.nl/sitemap.xml)
+# Sitemap-snapshot authentiekevloerkleden.nl — 2026-11-30 — 297 URL's (bron: https://authentiekevloerkleden.nl/sitemap.xml)
 https://www.authentiekevloerkleden.nl
 https://www.authentiekevloerkleden.nl/2e-kansje
 https://www.authentiekevloerkleden.nl/alle-marokkaanse-kussens
@@ -161,7 +161,6 @@ https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-6
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-7
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-8
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-beige-bruin
-https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-bruin
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-bruin-1
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-bruin-beige
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-kelim-poef-paars
@@ -188,7 +187,6 @@ https://www.authentiekevloerkleden.nl/product-page/marokkaanse-vintage-poef-lich
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-vintage-poef-terra-cotta
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-vintage-poef-zalm-kleur
 https://www.authentiekevloerkleden.nl/product-page/marokkaanse-zanafi-poef
-https://www.authentiekevloerkleden.nl/product-page/marrokaans-vloerkleed-150x265-cm
 https://www.authentiekevloerkleden.nl/product-page/mosterd-bruin-bedsprei
 https://www.authentiekevloerkleden.nl/product-page/palmblad-en-raffia-hanglamp-naturel
 https://www.authentiekevloerkleden.nl/product-page/palmblad-hanglamp-naturel-l
