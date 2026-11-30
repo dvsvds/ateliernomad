@@ -164,6 +164,54 @@ export const gidsenEn = [
     ],
     slot: { tekst: 'Curious what they look like?', to: '/en/poufs', link: 'Browse the Berber poufs' },
   },
+  {
+    slug: 'christmas-gift',
+    nl: 'kerstcadeau',
+    eyebrow: 'Gift',
+    titel: 'An original Christmas gift no one else has',
+    seoTitel: 'Unique Christmas gift: a Berber pouf or cushion',
+    description: 'Looking for a unique Christmas gift? A handmade Berber cushion (€ 75) or a vintage Moroccan pouf (from € 120): every piece exists only once.',
+    intro: 'An original Christmas gift is something the recipient won’t find anywhere else. Our Berber cushions (€ 75) and vintage Moroccan poufs (from € 120) are made by hand and each exists only once: what you see in the photo is exactly what ends up under the tree. We ship within 2–4 working days, and delivery in the province of Antwerp is free.',
+    toon: ['kussens', 'poufs'],
+    secties: [
+      {
+        h: 'Why give a Berber pouf or cushion?',
+        lijst: [
+          'Unique — every pouf is knotted from a different vintage Berber rug, every cushion is woven separately. No one gets the same one.',
+          'Made by hand — in Morocco, with techniques passed down for generations.',
+          'It lasts — not a gift that disappears into a drawer after the holidays, but a piece that stays in the home for years.',
+          'Sustainable — the poufs are made from rugs that already had a first life.',
+        ],
+        link: { to: '/en/craftsmanship', tekst: 'Read how they are made' },
+      },
+      {
+        h: 'A Christmas gift under € 100: a Berber cushion',
+        p: ['A Berber cushion costs € 75 and measures 50 × 40 cm. They are woven from Atlas wool: high-pile and undyed, or with dyed bands, fringes and embroidered symbols. A lovely gift for someone who has just moved, or for someone who has everything.'],
+        link: { to: '/en/cushions', tekst: 'Browse the Berber cushions' },
+      },
+      {
+        h: 'The bigger gift: a vintage Moroccan pouf',
+        p: ['A Berber pouf costs between € 120 and € 140 and measures 60 × 60 × 20 cm. It is a footstool, an extra seat and a side table in one. Choose between high-pile Berber wool, colourful boucherouite and flat-woven kilim.'],
+        link: { to: '/en/poufs', tekst: 'Browse the Berber poufs' },
+      },
+      {
+        h: 'Filled, or as a cover under the tree?',
+        p: ['By default we ship the pouf unfilled, as a cover with a zip: it fits in a small parcel and is easy to wrap. The recipient fills it with about 100 litres of filling. Want to give it ready to use? Choose "Filled" for € 9 extra (delivery in Belgium and the Netherlands only).'],
+        link: { to: '/en/how-to-fill-a-pouf', tekst: 'How to fill a pouf' },
+      },
+      {
+        h: 'Under the tree in time',
+        p: ['We ship within 2–4 working days, for € 9.95 per order within the EU; delivery in the province of Antwerp is free. Postal services are busy in the weeks before Christmas, so it is best not to order at the last minute.'],
+        link: { to: '/en/shipping', tekst: 'All about shipping and delivery' },
+      },
+      {
+        h: 'Not quite right?',
+        p: ['You have 14 days after receipt to cancel the purchase; email us your order number and we will send you the return instructions. No reason needed.'],
+        link: { to: '/en/shipping', tekst: 'Returns and cancellation' },
+      },
+    ],
+    slot: { tekst: 'Every piece exists only once.', to: '/en/shop', link: 'Browse the whole collection' },
+  },
 ]
 
 export const getGidsEn = (slug) => gidsenEn.find((g) => g.slug === slug)

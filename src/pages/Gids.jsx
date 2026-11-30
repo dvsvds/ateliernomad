@@ -4,6 +4,13 @@ import useSeo, { SITE_URL } from '../hooks/useSeo.js'
 import { getGids, gidsen as gidsenNl } from '../data/gidsen.js'
 import { gidsenEn } from '../data/en/gidsen.js'
 import { useTaal } from '../i18n.js'
+import ProductCard from '../components/ProductCard.jsx'
+import { products, formatPrice } from '../data/products.js'
+
+/* Een gids kan stukken tonen (`toon: ['kussens', 'poufs']`): per soort de
+   drie voordeligste, zodat de cadeaugids meteen iets laat zien. */
+const vanaf = (soort) => formatPrice(Math.min(...products.filter((p) => p.type === soort).map((p) => p.price)))
+const voorbeelden = (soort) => products.filter((p) => p.type === soort).sort((a, b) => a.price - b.price).slice(0, 3)
 
 // Links tussen gidsen altijd via het Nederlandse pad; TaalLink vertaalt.
 const padVan = (g) => `/${g.nl || g.slug}`
@@ -39,6 +46,23 @@ export default function Gids({ slug }) {
         <h1 className="display reveal" data-delay="1">{g.titel}</h1>
         <p className="lead measure reveal" data-delay="2">{g.intro}</p>
       </section>
+
+      {g.toon && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            {g.toon.map((soort) => (
+              <div key={soort} style={{ marginBottom: '2.5rem' }}>
+                <h2 className="h3 reveal" style={{ marginBottom: '1.2rem' }}>
+                  {soort === 'kussens' ? t(`Berber kussens — vanaf ${vanaf(soort)}`, `Berber cushions — from ${vanaf(soort)}`) : t(`Berber poefs — vanaf ${vanaf(soort)}`, `Berber poufs — from ${vanaf(soort)}`)}
+                </h2>
+                <div className="product-grid">
+                  {voorbeelden(soort).map((p, i) => <ProductCard key={p.slug} product={p} delay={(i % 3) + 1} />)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container" style={{ maxWidth: 700 }}>
