@@ -93,7 +93,7 @@ export default function Product() {
   const origineel = getProduct(slug)
   const product = vertaalProduct(origineel, taal)
   const { add, items, open } = useCart()
-  const { status } = useVoorraad()
+  const { status, teKoop } = useVoorraad()
   const [qty, setQty] = useState(1)
   const [gevuld, setGevuld] = useState(false)
   const [beeld, setBeeld] = useState(0)
@@ -153,8 +153,8 @@ export default function Product() {
       : add({ slug: product.slug, name: origineel.name, price: prijs, image: product.images?.[0], unique: product.unique, qty: product.unique ? 1 : qty, gevuld: vol })
   const ctaLabel = inCart ? t('Bekijk winkelwagen', 'View cart') : t('In winkelwagen', 'Add to cart')
 
-  const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 3)
-  const more = related.length ? related : products.filter((p) => p.slug !== product.slug).slice(0, 3)
+  const related = teKoop(products.filter((p) => p.category === product.category && p.slug !== product.slug)).slice(0, 3)
+  const more = related.length ? related : teKoop(products.filter((p) => p.slug !== product.slug)).slice(0, 3)
 
   return (
     <>

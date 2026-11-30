@@ -36,7 +36,8 @@ exports.handler = async (event) => {
     console.error('voorraad voor feed mislukt:', err.message)
   }
 
-  const items = producten.map((p) => {
+  // Verkocht = weg uit de feed: geen advertenties voor een stuk dat er niet meer is.
+  const items = producten.filter((p) => !verkocht.includes(p.slug || p.id)).map((p) => {
     const [foto, ...meer] = p.fotos
     return `    <item>
       <g:id>${esc(p.id)}</g:id>
@@ -44,7 +45,7 @@ exports.handler = async (event) => {
       <g:description>${esc(p.beschrijving)}</g:description>
       <g:link>${SITE}${esc(p.pad)}</g:link>
       <g:image_link>${SITE}${esc(foto)}</g:image_link>
-${meer.map((f) => `      <g:additional_image_link>${SITE}${esc(f)}</g:additional_image_link>\n`).join('')}      <g:availability>${verkocht.includes(p.slug || p.id) ? 'out_of_stock' : 'in_stock'}</g:availability>
+${meer.map((f) => `      <g:additional_image_link>${SITE}${esc(f)}</g:additional_image_link>\n`).join('')}      <g:availability>in_stock</g:availability>
       <g:price>${Number(p.prijs).toFixed(2)} EUR</g:price>
       <g:condition>new</g:condition>
       <g:brand>Atelier Nomàd</g:brand>

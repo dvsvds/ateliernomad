@@ -2,9 +2,11 @@ import { Link } from '../components/TaalLink.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { featured, collectie } from '../data/products.js'
 import { useTaal } from '../i18n.js'
+import { useVoorraad } from '../context/VoorraadContext.jsx'
 
 export default function FeaturedCollection() {
   const { t } = useTaal()
+  const { teKoop } = useVoorraad()
   return (
     <section className="section">
       <div className="container">
@@ -22,7 +24,7 @@ export default function FeaturedCollection() {
         </div>
 
         <div className="product-grid product-grid--4">
-          {featured.map((p, i) => (
+          {teKoop(featured).map((p, i) => (
             <ProductCard key={p.slug} product={p} delay={(i % 4) + 1} />
           ))}
         </div>

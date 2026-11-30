@@ -8,6 +8,7 @@ import ProductCard from '../components/ProductCard.jsx'
 import { products, categories, collectie, formatPrice } from '../data/products.js'
 import { shop } from '../data/site.js'
 import { useTaal } from '../i18n.js'
+import { useVoorraad } from '../context/VoorraadContext.jsx'
 import { categorieLabel, collectieVoor } from '../data/vertaal.js'
 import { actie, actieLoopt, totDatum } from '../lib/actie.js'
 
@@ -173,11 +174,12 @@ export default function Shop({ soort }) {
   /* Twee filterassen door één chiprij: 'poufs'/'kussens'/'interieur' filtert op
      productsoort, de kleurchips op kleurfamilie. Welke van de twee een
      chip is, staat in `as` — zo blijft dit één simpele vergelijking. */
+  const { teKoop } = useVoorraad()
   const filtered = useMemo(() => {
-    if (active === 'all') return products
+    if (active === 'all') return teKoop(products)
     const veld = categories.find((c) => c.id === active)?.as === 'type' ? 'type' : 'category'
-    return products.filter((p) => p[veld] === active)
-  }, [active])
+    return teKoop(products.filter((p) => p[veld] === active))
+  }, [active, teKoop])
 
   // `behoudScroll`: van /shop naar /poefs wisselen is een filterklik, geen
   // nieuwe pagina — dan niet naar boven springen (zie ScrollToTop in App).
@@ -247,7 +249,7 @@ export default function Shop({ soort }) {
 
           <p className="filters__count reveal" aria-live="polite">
             {filtered.length} {filtered.length === 1 ? t('stuk', 'piece') : t('stuks', 'pieces')}
-            {active !== 'all' && ` ${t('van', 'of')} ${products.length}`}
+            {active !== 'all' && ` ${t('van', 'of')} ${teKoop(products).length}`}
           </p>
 
           <div className="product-grid">

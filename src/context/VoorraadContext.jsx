@@ -10,7 +10,7 @@ import { eigenCheckout } from '../lib/eigenCheckout.js'
  * wordt. Lukt ophalen niet (bv. lokaal zonder functies), dan geldt alles
  * als beschikbaar — de checkout controleert het sowieso nog een keer.
  */
-const VoorraadContext = createContext({ status: () => 'beschikbaar', ververs: () => {} })
+const VoorraadContext = createContext({ status: () => 'beschikbaar', teKoop: (lijst) => lijst, ververs: () => {} })
 
 export function VoorraadProvider({ children }) {
   const [stand, setStand] = useState({ verkocht: [], gereserveerd: [] })
@@ -42,6 +42,10 @@ export function VoorraadProvider({ children }) {
       stand.verkocht.includes(slug) ? 'verkocht'
       : stand.gereserveerd.includes(slug) && !eigenCheckout()?.slugs.includes(slug) ? 'gereserveerd'
       : 'beschikbaar',
+    // Verkochte stukken verdwijnen uit de collectie (shop, home, "meer
+    // stukken"). Hun eigen productpagina blijft bestaan en toont "Verkocht",
+    // zodat oude links en zoekresultaten niet op een foutpagina uitkomen.
+    teKoop: (lijst) => lijst.filter((p) => !stand.verkocht.includes(p.slug)),
     ververs,
   }), [stand, ververs])
 
