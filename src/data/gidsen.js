@@ -19,8 +19,8 @@ export const gidsen = [
     slug: 'poef-vullen',
     eyebrow: 'Gids',
     titel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
-    seoTitel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
-    description: 'Welke vulling voor je poef? Schuimvlokken, fiberfill, textiel of vulkorrels vergeleken: wat het stevigst is, hoeveel liter je nodig hebt (± 100 l) en waar je poefvulling koopt.',
+    seoTitel: 'Poef vullen: welke vulling voor je poef?',
+    description: 'Welke vulling voor je poef? Schuimvlokken, fiberfill, textiel en vulkorrels vergeleken: wat het stevigst is, hoeveel liter je nodig hebt en waar je het koopt.',
     intro: 'Voor een Marokkaanse poef van 60 × 60 × 20 cm heb je ongeveer 100 liter vulling nodig. De beste vulling is een mix: textielresten of oude kussens onderin voor gewicht, en schuimvlokken of een oud dekbed bovenaan voor zitcomfort. Onze poefs komen standaard ongevuld bij je aan, als hoes met rits — of je bestelt ze gevuld, voor € 9 extra (levering in België en Nederland).',
     secties: [
       {
@@ -178,7 +178,7 @@ export const gidsen = [
     slug: 'kerstcadeau',
     eyebrow: 'Cadeau',
     titel: 'Een origineel kerstcadeau dat niemand anders heeft',
-    seoTitel: 'Origineel kerstcadeau: unieke Berber poef of kussen',
+    seoTitel: 'Origineel kerstcadeau: Berber poef of kussen',
     description: 'Op zoek naar een origineel kerstcadeau? Een handgemaakt Berber kussen (€ 75) of een vintage Marokkaanse poef (vanaf € 120): elk stuk bestaat maar één keer.',
     intro: 'Een origineel kerstcadeau is iets wat de ontvanger nergens anders vindt. Onze Berber kussens (€ 75) en vintage Marokkaanse poefs (vanaf € 120) zijn met de hand gemaakt en bestaan elk maar één keer: wat je op de foto ziet, is precies wat er onder de boom ligt. We versturen binnen 2–4 werkdagen, en in de provincie Antwerpen leveren we gratis.',
     toon: ['kussens', 'poufs'],

@@ -169,7 +169,7 @@ export const gidsenEn = [
     nl: 'kerstcadeau',
     eyebrow: 'Gift',
     titel: 'An original Christmas gift no one else has',
-    seoTitel: 'Unique Christmas gift: a Berber pouf or cushion',
+    seoTitel: 'Christmas gift idea: Berber pouf or cushion',
     description: 'Looking for a unique Christmas gift? A handmade Berber cushion (€ 75) or a vintage Moroccan pouf (from € 120): every piece exists only once.',
     intro: 'An original Christmas gift is something the recipient won’t find anywhere else. Our Berber cushions (€ 75) and vintage Moroccan poufs (from € 120) are made by hand and each exists only once: what you see in the photo is exactly what ends up under the tree. We ship within 2–4 working days, and delivery in the province of Antwerp is free.',
     toon: ['kussens', 'poufs'],
