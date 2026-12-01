@@ -203,6 +203,10 @@ export default function Shop({ soort }) {
             <strong>{actie.naam}:</strong> {t(`${actie.procent}% korting op alle poefs en kussens met code ${actie.code}, t/m ${totDatum('nl')}.`, `${actie.procent}% off all poufs and cushions with code ${actie.code}, until ${totDatum('en')}.`)}
           </p>
         )}
+        {/* Cadeaugids: tot na de feestdagen (backlog: begin januari weghalen). */}
+        <p className="reveal" data-delay="3">
+          <Link to="/kerstcadeau" className="link-underline">{t('Op zoek naar een origineel kerstcadeau?', 'Looking for a unique Christmas gift?')}</Link>
+        </p>
         {pagina.gids && (
           <p className="reveal" data-delay="3">
             <Link to={pagina.gids.to} className="link-underline">{pagina.gids.tekst}</Link>

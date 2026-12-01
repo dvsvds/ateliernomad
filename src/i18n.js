@@ -28,6 +28,7 @@ export const PADEN = {
   '/berber-poef': '/en/berber-pouf',
   '/berber-poef-of-leren-poef': '/en/berber-pouf-vs-leather-pouf',
   '/poefvulling-berekenen': '/en/pouf-filling-calculator',
+  '/kerstcadeau': '/en/christmas-gift',
 }
 const TERUG = Object.fromEntries(Object.entries(PADEN).map(([nl, en]) => [en, nl]))
 

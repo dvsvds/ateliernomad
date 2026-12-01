@@ -19,8 +19,8 @@ export const gidsen = [
     slug: 'poef-vullen',
     eyebrow: 'Gids',
     titel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
-    seoTitel: 'Poef vullen: welke vulling voor je poef, en hoeveel?',
-    description: 'Welke vulling voor je poef? Schuimvlokken, fiberfill, textiel of vulkorrels vergeleken: wat het stevigst is, hoeveel liter je nodig hebt (± 100 l) en waar je poefvulling koopt.',
+    seoTitel: 'Poef vullen: welke vulling voor je poef?',
+    description: 'Welke vulling voor je poef? Schuimvlokken, fiberfill, textiel en vulkorrels vergeleken: wat het stevigst is, hoeveel liter je nodig hebt en waar je het koopt.',
     intro: 'Voor een Marokkaanse poef van 60 × 60 × 20 cm heb je ongeveer 100 liter vulling nodig. De beste vulling is een mix: textielresten of oude kussens onderin voor gewicht, en schuimvlokken of een oud dekbed bovenaan voor zitcomfort. Onze poefs komen standaard ongevuld bij je aan, als hoes met rits — of je bestelt ze gevuld, voor € 9 extra (levering in België en Nederland).',
     secties: [
       {
@@ -173,6 +173,53 @@ export const gidsen = [
       },
     ],
     slot: { tekst: 'Benieuwd hoe ze eruitzien?', to: '/poefs', link: 'Bekijk de Berber poefs' },
+  },
+  {
+    slug: 'kerstcadeau',
+    eyebrow: 'Cadeau',
+    titel: 'Een origineel kerstcadeau dat niemand anders heeft',
+    seoTitel: 'Origineel kerstcadeau: Berber poef of kussen',
+    description: 'Op zoek naar een origineel kerstcadeau? Een handgemaakt Berber kussen (€ 75) of een vintage Marokkaanse poef (vanaf € 120): elk stuk bestaat maar één keer.',
+    intro: 'Een origineel kerstcadeau is iets wat de ontvanger nergens anders vindt. Onze Berber kussens (€ 75) en vintage Marokkaanse poefs (vanaf € 120) zijn met de hand gemaakt en bestaan elk maar één keer: wat je op de foto ziet, is precies wat er onder de boom ligt. We versturen binnen 2–4 werkdagen, en in de provincie Antwerpen leveren we gratis.',
+    toon: ['kussens', 'poufs'],
+    secties: [
+      {
+        h: 'Waarom een Berber poef of kussen als kerstcadeau?',
+        lijst: [
+          'Uniek — elke poef is geknoopt uit een ander vintage Berberkleed, elk kussen is apart geweven. Niemand krijgt hetzelfde.',
+          'Met de hand gemaakt — in Marokko, met technieken die al generaties worden doorgegeven.',
+          'Het blijft — geen cadeau dat na de feestdagen in een la verdwijnt, maar een stuk dat jaren in huis staat.',
+          'Duurzaam — de poefs zijn gemaakt van kleden die al een eerste leven hadden.',
+        ],
+        link: { to: '/ambacht', tekst: 'Lees hoe ze gemaakt worden' },
+      },
+      {
+        h: 'Kerstcadeau tot € 100: een Berber kussen',
+        p: ['Een Berber kussen kost € 75 en meet 50 × 40 cm. Ze zijn geweven van wol uit de Atlas: hoogpolig en ongeverfd, of met geverfde banen, franjes en geborduurde tekens. Een mooi cadeau voor wie net verhuisd is, of voor iemand die al alles heeft.'],
+        link: { to: '/kussens', tekst: 'Bekijk de Berber kussens' },
+      },
+      {
+        h: 'Het grotere cadeau: een vintage Marokkaanse poef',
+        p: ['Een Berber poef kost tussen € 120 en € 140 en meet 60 × 60 × 20 cm. Hij is voetenbank, extra zitplaats en bijzettafel in één. Je kiest tussen hoogpolige Berberwol, kleurrijke boucherouite en vlakgeweven kelim.'],
+        link: { to: '/poefs', tekst: 'Bekijk de Berber poefs' },
+      },
+      {
+        h: 'Gevuld of als hoes onder de boom?',
+        p: ['Standaard versturen we de poef ongevuld, als hoes met rits: dat past in een klein pakket en laat zich makkelijk inpakken. De ontvanger vult hem zelf met ongeveer 100 liter vulling. Wil je hem kant-en-klaar geven, kies dan "Gevuld" voor € 9 extra (alleen bij levering in België en Nederland).'],
+        link: { to: '/poef-vullen', tekst: 'Zo vul je een poef' },
+      },
+      {
+        h: 'Op tijd onder de kerstboom',
+        p: ['We versturen binnen 2–4 werkdagen, voor € 9,95 per bestelling binnen de EU; in de provincie Antwerpen leveren we gratis. In de weken voor Kerst hebben de postdiensten het druk, dus bestel liever niet op het laatste moment.'],
+        link: { to: '/verzending', tekst: 'Alles over verzending en levering' },
+      },
+      {
+        h: 'Past het toch niet?',
+        p: ['Je hebt 14 dagen na ontvangst om af te zien van de aankoop; mail ons je bestelnummer en we sturen de retourinstructies. Je hoeft geen reden op te geven.'],
+        link: { to: '/verzending', tekst: 'Retour en bedenktijd' },
+      },
+    ],
+    slot: { tekst: 'Elk stuk bestaat maar één keer.', to: '/shop', link: 'Bekijk de hele collectie' },
   },
 ]
 
