@@ -3,3 +3,9 @@
   publish = "dist"
   functions = "netlify/functions"
 
+
+# SITE_URL en MAIL_USER zijn openbaar (staan op de site zelf), maar zijn in
+# Netlify als geheim gemarkeerd. Zonder dit stopt de geheimen-scan elke build.
+# STRIPE_WEBHOOK_SECRET en MAIL_APP_PASSWORD blijven wél gescand.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SITE_URL,MAIL_USER"
