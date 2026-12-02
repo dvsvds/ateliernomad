@@ -26,6 +26,9 @@
    ============================================================ */
 
 const RESERVERING_MS = 30 * 60 * 1000
+// Met de hand verkocht (buiten de webshop, of een bestelling die de webhook
+// miste): slugs in handmatig-verkocht.json. Telt altijd als verkocht.
+const HANDMATIG = require('./handmatig-verkocht.json')
 const NAAM = 'voorraad'
 
 /* ---------- opslag ---------- */
@@ -68,8 +71,9 @@ const verlopen = (r) => r && !r.verkocht && r.tot < Date.now()
 async function stand(event) {
   const store = maakStore(event)
   const { blobs } = await store.list()
-  const uit = { verkocht: [], gereserveerd: [] }
+  const uit = { verkocht: [...HANDMATIG], gereserveerd: [] }
   for (const { key } of blobs) {
+    if (HANDMATIG.includes(key)) continue
     // Overblijfsel van een ouder ontwerp (één document voor alles): opruimen.
     if (key === 'stand') { await store.delete(key).catch(() => {}); continue }
     const r = await store.getWithMetadata(key, { type: 'json' })
@@ -97,6 +101,7 @@ async function reserveer(event, slugs, sessieId) {
   const record = { sessie: sessieId, tot: Date.now() + RESERVERING_MS }
 
   for (const slug of slugs) {
+    if (HANDMATIG.includes(slug)) { geweigerd.verkocht.push(slug); continue }
     // 1. Nog geen record? Dan is dit de atomaire claim.
     const nieuw = await store.setJSON(slug, record, { onlyIfNew: true })
     if (nieuw.modified) { etags[slug] = nieuw.etag; continue }
