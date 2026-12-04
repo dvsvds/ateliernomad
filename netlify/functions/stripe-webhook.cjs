@@ -18,7 +18,7 @@ const { markeerVerkocht, geefVrij } = require('../lib/voorraad.cjs')
    naar de klant gelukt is — mislukt die, dan zie je dat meteen.
 
    Eenmalig instellen in Netlify (Environment variables):
-     STRIPE_WEBHOOK_SECRET  "Signing secret" van de webhook in Stripe (whsec_…)
+     STRIPE_WEBHOOK_KEY     "Signing secret" van de webhook in Stripe (whsec_…)
      MAIL_USER              ateliernomad01@gmail.com
      MAIL_APP_PASSWORD      een Gmail-app-wachtwoord (niet je gewone wachtwoord)
    Daarna opnieuw deployen: Netlify geeft nieuwe variabelen pas bij een
@@ -125,9 +125,10 @@ exports.handler = async (event) => {
     return { statusCode: 500, body: 'Webhook niet geconfigureerd' }
   }
 
-  const secret = process.env.STRIPE_WEBHOOK_SECRET
+  // In Netlify staat hij als STRIPE_WEBHOOK_KEY; de oude naam werkt ook nog.
+  const secret = process.env.STRIPE_WEBHOOK_KEY || process.env.STRIPE_WEBHOOK_SECRET
   if (!secret) {
-    console.error('STRIPE_WEBHOOK_SECRET ontbreekt in Netlify — webhook genegeerd')
+    console.error('STRIPE_WEBHOOK_KEY ontbreekt in Netlify — webhook genegeerd')
     return { statusCode: 500, body: 'Webhook niet geconfigureerd' }
   }
 
