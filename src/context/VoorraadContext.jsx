@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { eigenCheckout } from '../lib/eigenCheckout.js'
+import handmatig from '../../netlify/lib/handmatig-verkocht.json'
 
 /**
  * Welke stukken zijn verkocht of gereserveerd. Komt van de server
@@ -10,10 +11,14 @@ import { eigenCheckout } from '../lib/eigenCheckout.js'
  * wordt. Lukt ophalen niet (bv. lokaal zonder functies), dan geldt alles
  * als beschikbaar — de checkout controleert het sowieso nog een keer.
  */
+// Met de hand verkochte stukken staan in de repo: zo toont ook de
+// voorgerenderde HTML (wat Google eerst leest) ze meteen als verkocht.
+const HANDMATIG = handmatig
+
 const VoorraadContext = createContext({ status: () => 'beschikbaar', ververs: () => {} })
 
 export function VoorraadProvider({ children }) {
-  const [stand, setStand] = useState({ verkocht: [], gereserveerd: [] })
+  const [stand, setStand] = useState({ verkocht: HANDMATIG, gereserveerd: [] })
   const { pathname } = useLocation()
 
   const ververs = useCallback(async () => {
@@ -21,7 +26,7 @@ export function VoorraadProvider({ children }) {
       const res = await fetch('/.netlify/functions/voorraad', { cache: 'no-store' })
       if (!res.ok) return
       const d = await res.json()
-      setStand({ verkocht: d.verkocht || [], gereserveerd: d.gereserveerd || [] })
+      setStand({ verkocht: [...new Set([...HANDMATIG, ...(d.verkocht || [])])], gereserveerd: d.gereserveerd || [] })
     } catch {
       /* zie boven: dan blijft de laatste bekende stand staan */
     }
