@@ -2,7 +2,7 @@ import actie from '../../netlify/lib/actie.json'
 import { shop } from '../data/site.js'
 
 /* ============================================================
-   ACTIE — kortingscode (nu: Black Friday, 10%)
+   ACTIE — kortingscode (nu: Kerst, 10%)
    ------------------------------------------------------------
    De instellingen staan in netlify/lib/actie.json, zodat de site en de
    betaalfunctie dezelfde code, hetzelfde percentage en dezelfde data

@@ -3,6 +3,9 @@ import { Link as RRLink, useLocation } from 'react-router-dom'
 import { Link, NavLink } from './TaalLink.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { useTaal, tegenhanger } from '../i18n.js'
+import useGehydrateerd from '../hooks/useGehydrateerd.js'
+import { kerstTijd } from '../lib/kerst.js'
+import { actie, actieLoopt } from '../lib/actie.js'
 
 const links = [
   { to: '/shop', label: 'Shop', en: 'Shop' },
@@ -36,8 +39,24 @@ export default function Navbar() {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
   }, [menuOpen])
 
+  // Kerstbalk: 1 dec t/m 6 jan, pas na het hydrateren (datum hoort niet in
+  // de vooraf gerenderde HTML). Met de kortingscode zolang de actie loopt.
+  const gehydrateerd = useGehydrateerd()
+  const kerst = gehydrateerd && kerstTijd()
+  const korting = kerst && actieLoopt()
+
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${menuOpen ? 'nav--menu-open' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${menuOpen ? 'nav--menu-open' : ''} ${kerst ? 'nav--kerst' : ''}`}>
+      {kerst && (
+        <Link to="/shop" className="kerstbalk" onClick={() => setMenuOpen(false)}>
+          <span aria-hidden>✦</span>
+          <span>
+            <b>{t('Fijne feestdagen', 'Happy holidays')}</b>
+            {korting && <> · {t(`${actie.procent}% korting met code ${actie.code}`, `${actie.procent}% off with code ${actie.code}`)}</>}
+          </span>
+          <span aria-hidden>✦</span>
+        </Link>
+      )}
       <div className="container nav__inner">
         <Link to="/" className="nav__brand" onClick={() => setMenuOpen(false)}>
           Atelier Nomàd
