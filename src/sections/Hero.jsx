@@ -2,11 +2,25 @@ import { Link } from '../components/TaalLink.jsx'
 import SmartImage from '../components/SmartImage.jsx'
 import { heroImages } from '../data/site.js'
 import { useTaal } from '../i18n.js'
+import useGehydrateerd from '../hooks/useGehydrateerd.js'
+import { actie, actieLoopt, totDatum } from '../lib/actie.js'
 
 export default function Hero() {
   const { t } = useTaal()
+  const gehydrateerd = useGehydrateerd()
   return (
     <section className="hero container">
+      {/* Actie (netlify/lib/actie.json): pas na het hydrateren, want de
+          datum hoort niet in de vooraf gerenderde HTML. Verdwijnt vanzelf
+          na de einddatum. */}
+      {gehydrateerd && actieLoopt() && (
+        <Link to="/shop" className="hero__actie">
+          <b>{actie.naam}</b>
+          <span>{t(`${actie.procent}% korting met code ${actie.code}`, `${actie.procent}% off with code ${actie.code}`)}</span>
+          <span className="hero__actie-datum">{t(`· t/m ${totDatum('nl')}`, `· until ${totDatum('en')}`)}</span>
+          <span aria-hidden>&#8594;</span>
+        </Link>
+      )}
       <div className="hero__grid">
         <div>
           {/* De h1 is de zoekterm (klein, als eyebrow); de grote tagline is
