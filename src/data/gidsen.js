@@ -69,7 +69,7 @@ export const gidsen = [
       },
       {
         h: 'Liever niet zelf vullen?',
-        p: ['Bij elke poef in onze winkel kies je op de productpagina "Gevuld". Dan vullen wij hem vóór verzending, voor € 9 extra (alleen bij levering in België of Nederland); de verzendkosten blijven dezelfde, en in de provincie Antwerpen leveren we gratis.'],
+        p: ['Bij elke poef in onze winkel kies je op de productpagina "Gevuld". Dan vullen wij hem vóór verzending, voor € 9 extra (alleen bij levering in België of Nederland; in België blijven de verzendkosten € 9,95, naar Nederland € 13,95), en in de provincie Antwerpen leveren we gratis.'],
         link: { to: '/poefs', tekst: 'Bekijk de Berber poefs' },
       },
       {
@@ -210,7 +210,7 @@ export const gidsen = [
       },
       {
         h: 'Op tijd onder de kerstboom',
-        p: ['We versturen binnen 2–4 werkdagen, voor € 9,95 per bestelling binnen de EU; in de provincie Antwerpen leveren we gratis. In de weken voor Kerst hebben de postdiensten het druk, dus bestel liever niet op het laatste moment.'],
+        p: ['We versturen binnen 2–4 werkdagen, vanaf € 9,95 per bestelling (de prijs hangt af van het land); in de provincie Antwerpen leveren we gratis. In de weken voor Kerst hebben de postdiensten het druk, dus bestel liever niet op het laatste moment.'],
         link: { to: '/verzending', tekst: 'Alles over verzending en levering' },
       },
       {

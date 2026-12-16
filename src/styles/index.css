@@ -791,6 +791,10 @@ p { margin: 0 0 1.1rem; }
 @media (max-width: 760px) { .vulcalc { grid-template-columns: 1fr; } }
 
 /* Kortingscode in de winkelwagen (alleen tijdens een actie) */
+.drawer__land { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0 0 0.9rem; }
+.drawer__land label { font-size: 0.85rem; color: var(--ink-soft); }
+.drawer__land select { flex: 1; min-width: 10rem; padding: 0.5rem 0.7rem; border: 1px solid var(--line); background: transparent; font: inherit; font-size: 0.9rem; color: var(--ink); border-radius: var(--radius); }
+.drawer__land small { flex-basis: 100%; font-size: 0.78rem; color: var(--muted); }
 .drawer__code { margin: 0 0 0.9rem; }
 .drawer__code label { display: block; font-size: 0.8rem; color: var(--terracotta, #b4532a); margin-bottom: 0.35rem; letter-spacing: 0.02em; }
 .drawer__code div { display: flex; gap: 0.5rem; }

@@ -201,7 +201,7 @@ export const gidsenEn = [
       },
       {
         h: 'Under the tree in time',
-        p: ['We ship within 2–4 working days, for € 9.95 per order within the EU; delivery in the province of Antwerp is free. Postal services are busy in the weeks before Christmas, so it is best not to order at the last minute.'],
+        p: ['We ship within 2–4 working days, from € 9.95 per order (the price depends on the country); delivery in the province of Antwerp is free. Postal services are busy in the weeks before Christmas, so it is best not to order at the last minute.'],
         link: { to: '/en/shipping', tekst: 'All about shipping and delivery' },
       },
       {

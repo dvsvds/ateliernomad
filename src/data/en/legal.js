@@ -1,5 +1,6 @@
 import { bedrijf, veld, heeftAdres } from '../legal.js'
 import { analytics } from '../site.js'
+import { tarievenTekst } from '../legal.js'
 
 /* ============================================================
    LEGAL PAGES (English) — Atelier Nomàd
@@ -184,7 +185,9 @@ export const documentenEn = {
       {
         h: 'Shipping costs',
         p: [
-          'Shipping within the EU costs € 9.95 per order, however many pieces you order. You will see the exact amount at checkout before you pay.',
+          'We ship with DPD, delivered to your door. Shipping costs depend on the country and apply per order, however many pieces you order:',
+          tarievenTekst('en') + '.',
+          'Choose your country in the cart: it shows the shipping cost and the total straight away. At checkout that country is fixed. If your order includes a filled pouf, shipping to the Netherlands costs € 13.95 (Belgium stays € 9.95).',
           'Delivery within the province of Antwerp (postcodes 2000–2999) is free. Choose "Free delivery — Antwerp province only" at checkout. If your address is outside the province, we will contact you.',
         ],
       },

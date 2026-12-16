@@ -12,7 +12,8 @@ const { stand } = require('../lib/voorraad.cjs')
    ============================================================ */
 
 const SITE = 'https://ateliernomad.eu'
-const VERZENDING = '9.95 EUR' // gelijk aan shop.shippingCost in src/data/site.js
+// Verzendkosten per land (eurocent), dezelfde lijst als de betaalfunctie.
+const TARIEF = require('../lib/verzending.json').standaard
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -29,7 +30,8 @@ exports.handler = async (event) => {
   // /google-shopping-en.xml (zie _redirects) geeft de Engelse versie.
   const en = event.queryStringParameters?.taal === 'en'
   const producten = en ? data.productenEn : data.producten
-  const { verzendlanden } = data
+  // Landen uit de prijslijst zelf: dan klopt elke prijs met de betaalpagina.
+  const verzendlanden = Object.keys(TARIEF)
 
   let verkocht = []
   try { verkocht = (await stand(event)).verkocht || [] } catch (err) {
@@ -51,7 +53,7 @@ ${meer.map((f) => `      <g:additional_image_link>${SITE}${esc(f)}</g:additional
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${esc(CATEGORIE[p.soort] || 'Home & Garden > Decor')}</g:google_product_category>
       <g:product_type>${esc(p.label)}</g:product_type>
-${verzendlanden.map((land) => `      <g:shipping><g:country>${land}</g:country><g:price>${VERZENDING}</g:price></g:shipping>`).join('\n')}
+${verzendlanden.map((land) => `      <g:shipping><g:country>${land}</g:country><g:price>${(TARIEF[land] / 100).toFixed(2)} EUR</g:price></g:shipping>`).join('\n')}
     </item>`
   }).join('\n')
 

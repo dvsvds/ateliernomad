@@ -105,13 +105,13 @@ function kussenFaq(en) {
     { q: 'How much does a Berber cushion cost?', a: `${prijsBereik(kussenPrijs)} including VAT.` },
     { q: 'What are they made of?', a: 'Wool, hand-woven in Morocco — most of them sheep’s wool from the Middle and High Atlas, woven on narrow looms: some high-pile and undyed, others with dyed bands, fringes or embroidered symbols. Every product page lists the exact material.' },
     { q: 'How do I care for a wool cushion?', a: 'Air it and beat it out now and then. Dab a stain locally with a damp cloth — don’t rub, and don’t put it in the washing machine.' },
-    { q: 'How fast is delivery, and can I return it?', a: `We ship within 2–4 working days for ${verz} per order within the EU; delivery in the province of Antwerp is free. You have ${shop.returnDays} days to return it.` },
+    { q: 'How fast is delivery, and can I return it?', a: `We ship within 2–4 working days from ${verz} per order (depending on the country); delivery in the province of Antwerp is free. You have ${shop.returnDays} days to return it.` },
   ] : [
     { q: 'Hoe groot is een Berber kussen?', a: `Onze kussens meten ${kussenMaat}. Elk kussen is apart geweven, dus het patroon verschilt van kussen tot kussen.` },
     { q: 'Wat kost een Berber kussen?', a: `${prijsBereik(kussenPrijs)} inclusief btw.` },
     { q: 'Waarvan zijn ze gemaakt?', a: 'Van wol, met de hand geweven in Marokko — de meeste van schapenwol uit de Midden- en Hoge Atlas, op smalle weefgetouwen: hoogpolig en ongeverfd, of met geverfde banen, franjes of geborduurde tekens. Op elke productpagina staat het exacte materiaal.' },
     { q: 'Hoe onderhoud je een wollen kussen?', a: 'Geregeld luchten en uitkloppen. Een vlek dep je plaatselijk met een vochtige doek — niet wrijven, en niet in de wasmachine.' },
-    { q: 'Hoe snel is het in huis, en kan ik het terugsturen?', a: `We versturen binnen 2–4 werkdagen, voor ${verz} per bestelling binnen de EU; in de provincie Antwerpen leveren we gratis. Je hebt ${shop.returnDays} dagen bedenktijd.` },
+    { q: 'Hoe snel is het in huis, en kan ik het terugsturen?', a: `We versturen binnen 2–4 werkdagen, vanaf ${verz} per bestelling (afhankelijk van het land); in de provincie Antwerpen leveren we gratis. Je hebt ${shop.returnDays} dagen bedenktijd.` },
   ]
 }
 
@@ -123,13 +123,13 @@ function poefFaq(en) {
     { q: 'How big is a Moroccan pouf?', a: `Our poufs measure ${poefMaat}. Every pouf is made from a different rug, so the pattern differs, but the size is the same.` },
     { q: 'Is the pouf delivered filled?', a: `By default you receive it unfilled, as a cover with a zip; you fill it with about 100 litres of filling. Prefer it filled? Choose "Filled" on the product page for ${vul} extra — for delivery in Belgium and the Netherlands only.` },
     { q: 'How much does a Berber pouf cost?', a: `Between ${prijs} including VAT, depending on the rug it was made from. Filled costs ${vul} extra.` },
-    { q: 'How fast is delivery, and can I return it?', a: `We ship within 2–4 working days for ${verz} per order within the EU; delivery in the province of Antwerp is free. You have ${shop.returnDays} days to return it.` },
+    { q: 'How fast is delivery, and can I return it?', a: `We ship within 2–4 working days from ${verz} per order (depending on the country); delivery in the province of Antwerp is free. You have ${shop.returnDays} days to return it.` },
     { q: 'Is every pouf really one of a kind?', a: 'Yes. Each pouf is hand-knotted from a single vintage Berber rug, boucherouite or kilim. What you see in the photo is exactly the pouf you receive, and once it is sold it will not come back.' },
   ] : [
     { q: 'Hoe groot is een Marokkaanse poef?', a: `Onze poefs meten ${poefMaat}. Elke poef is van een ander kleed gemaakt, dus het patroon verschilt, maar de maat is dezelfde.` },
     { q: 'Wordt de poef gevuld geleverd?', a: `Standaard krijg je hem ongevuld, als hoes met rits; je vult hem zelf met ongeveer 100 liter vulling. Liever gevuld? Kies op de productpagina "Gevuld", voor ${vul} extra — alleen bij levering in België en Nederland.` },
     { q: 'Wat kost een Berber poef?', a: `Tussen ${prijs} inclusief btw, afhankelijk van het kleed waar hij van gemaakt is. Gevuld kost ${vul} extra.` },
-    { q: 'Hoe snel is hij in huis, en kan ik hem terugsturen?', a: `We versturen binnen 2–4 werkdagen, voor ${verz} per bestelling binnen de EU; in de provincie Antwerpen leveren we gratis. Je hebt ${shop.returnDays} dagen bedenktijd.` },
+    { q: 'Hoe snel is hij in huis, en kan ik hem terugsturen?', a: `We versturen binnen 2–4 werkdagen, vanaf ${verz} per bestelling (afhankelijk van het land); in de provincie Antwerpen leveren we gratis. Je hebt ${shop.returnDays} dagen bedenktijd.` },
     { q: 'Is elke poef echt uniek?', a: 'Ja. Elke poef is met de hand geknoopt uit één vintage Berberkleed, boucherouite of kelim. Wat je op de foto ziet, is precies de poef die je ontvangt, en is hij verkocht, dan komt hij niet terug.' },
   ]
 }
@@ -217,7 +217,7 @@ export default function Shop({ soort }) {
             <li><b>{t('Afmeting', 'Size')}</b>{poefMaat}</li>
             <li><b>{t('Prijs', 'Price')}</b>{formatPrice(poefPrijs.min)}–{formatPrice(poefPrijs.max)}</li>
             <li><b>{t('Vulling', 'Filling')}</b>{t(`Ongevuld, of gevuld + ${formatPrice(shop.vulPrijs)} (BE/NL)`, `Unfilled, or filled + ${formatPrice(shop.vulPrijs)} (BE/NL)`)}</li>
-            <li><b>{t('Levering', 'Delivery')}</b>{t(`${formatPrice(shop.shippingCost)} in de EU · gratis in prov. Antwerpen`, `${formatPrice(shop.shippingCost)} in the EU · free in Antwerp province`)}</li>
+            <li><b>{t('Levering', 'Delivery')}</b>{t(`Vanaf ${formatPrice(shop.shippingCost)} · gratis in prov. Antwerpen`, `From ${formatPrice(shop.shippingCost)} · free in Antwerp province`)}</li>
             <li><b>{t('Retour', 'Returns')}</b>{t(`${shop.returnDays} dagen bedenktijd`, `${shop.returnDays} days`)}</li>
           </ul>
         )}
@@ -226,7 +226,7 @@ export default function Shop({ soort }) {
             <li><b>{t('Afmeting', 'Size')}</b>{kussenMaat}</li>
             <li><b>{t('Prijs', 'Price')}</b>{prijsBereik(kussenPrijs)}</li>
             <li><b>{t('Materiaal', 'Material')}</b>{t('Handgeweven wol', 'Hand-woven wool')}</li>
-            <li><b>{t('Levering', 'Delivery')}</b>{t(`${formatPrice(shop.shippingCost)} in de EU · gratis in prov. Antwerpen`, `${formatPrice(shop.shippingCost)} in the EU · free in Antwerp province`)}</li>
+            <li><b>{t('Levering', 'Delivery')}</b>{t(`Vanaf ${formatPrice(shop.shippingCost)} · gratis in prov. Antwerpen`, `From ${formatPrice(shop.shippingCost)} · free in Antwerp province`)}</li>
             <li><b>{t('Retour', 'Returns')}</b>{t(`${shop.returnDays} dagen bedenktijd`, `${shop.returnDays} days`)}</li>
           </ul>
         )}

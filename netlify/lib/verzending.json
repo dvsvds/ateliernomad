@@ -1,0 +1,23 @@
+{
+  "_uitleg": "Verzendkosten per land in eurocent, incl. btw. Gebaseerd op DPD België, levering aan huis 3-6 kg, afgerond naar ,95. België blijft 9,95. 'gevuld' geldt zodra er een gevulde poef in de bestelling zit (alleen BE en NL). Gebruikt door de site (winkelmandje, productpagina, Google-feed) én de betaalfunctie.",
+  "standaard": {
+    "BE": 995,
+    "NL": 1095,
+    "LU": 1095,
+    "DE": 1395,
+    "FR": 1795,
+    "AT": 1795,
+    "IT": 1795,
+    "DK": 1795,
+    "ES": 2195,
+    "PT": 2195,
+    "SE": 2195,
+    "FI": 2195,
+    "HU": 2395,
+    "IE": 3595
+  },
+  "gevuld": {
+    "BE": 995,
+    "NL": 1395
+  }
+}
