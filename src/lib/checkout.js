@@ -25,14 +25,14 @@ const MELDING = 'Er ging iets mis bij het starten van de betaling. Probeer het l
  * terug (na een melding) als er niets gebeurde — dan kan de klant het
  * opnieuw proberen.
  */
-export async function startCheckout(items, taal = 'nl', code = '') {
+export async function startCheckout(items, taal = 'nl', code = '', land = 'BE') {
   try {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       // `vorige`: een eerder afgebroken betaling van deze browser. De server
       // sluit die sessie en geeft de stukken vrij voor deze nieuwe poging.
-      body: JSON.stringify({ items: items.map((i) => ({ slug: i.slug, qty: i.qty, gevuld: !!i.gevuld })), taal, code, vorige: eigenCheckout()?.id }),
+      body: JSON.stringify({ items: items.map((i) => ({ slug: i.slug, qty: i.qty, gevuld: !!i.gevuld })), taal, code, land, vorige: eigenCheckout()?.id }),
     })
 
     if (res.status === 409) {

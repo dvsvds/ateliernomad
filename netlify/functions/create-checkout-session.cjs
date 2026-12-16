@@ -1,6 +1,7 @@
 const Stripe = require('stripe')
 const { reserveer, draagOver, geefVrij, RESERVERING_MS } = require('../lib/voorraad.cjs')
 const ACTIE = require('../lib/actie.json')
+const TARIEF = require('../lib/verzending.json')
 
 // Kortingscode (netlify/lib/actie.json): geldig van `van` t/m `tot`, Belgische tijd.
 function codeGeldig(code) {
@@ -8,9 +9,8 @@ function codeGeldig(code) {
   return d >= ACTIE.van && d <= ACTIE.tot && String(code || '').trim().toUpperCase() === ACTIE.code
 }
 
-// Gevulde poefs alleen naar België en Nederland (shop.vulLanden in src/data/site.js).
-const VUL_LANDEN = ['BE', 'NL']
-const LANDEN = ['NL','BE','DE','FR','LU','AT','ES','IT','PT','DK','SE','FI','IE','HU']
+// Verzendkosten per land (eurocent) staan in netlify/lib/verzending.json.
+// Gevulde poefs alleen naar de landen onder "gevuld" (België en Nederland).
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
 // Geen terugval op localhost: een productie-deploy zonder SITE_URL zou
@@ -92,7 +92,7 @@ exports.handler = async (event) => {
       return { statusCode: 500, body: JSON.stringify({ error: 'Shop niet geconfigureerd' }) }
     }
 
-    const { items, taal, code, vorige } = JSON.parse(event.body || '{}')
+    const { items, taal, code, vorige, land } = JSON.parse(event.body || '{}')
     // Korting alleen op de prijs van het stuk, niet op vulling of verzending.
     const korting = codeGeldig(code) ? ACTIE.procent : 0
     // Engelse bezoekers: Stripe in het Engels en terug naar de Engelse pagina's.
@@ -132,6 +132,14 @@ exports.handler = async (event) => {
 
     if (line_items.length === 0) return { statusCode: 400, body: JSON.stringify({ error: 'Lege of ongeldige winkelwagen' }) }
 
+    // Het land komt uit het winkelmandje; de prijs van de SERVER. Stripe kan
+    // de verzendprijs niet aanpassen aan het land dat de klant op de
+    // betaalpagina kiest, dus ligt het land daar vast.
+    const tarieven = gevuld.size ? TARIEF.gevuld : TARIEF.standaard
+    if (typeof land !== 'string' || tarieven[land] == null) {
+      return { statusCode: 400, body: JSON.stringify({ error: 'Ongeldig land' }) }
+    }
+
     // Unieke stukken: eerst kijken of ze nog vrij zijn, en meteen vastzetten
     // voor deze klant. Zo kunnen twee mensen niet dezelfde pouf afrekenen.
     const uniek = [...perSlug.keys()].filter((slug) => CATALOG[slug].max === 1)
@@ -167,16 +175,14 @@ exports.handler = async (event) => {
       cancel_url: `${SITE_URL}${en ? '/en/shop' : '/shop'}`,
       locale: en ? 'en' : 'nl',
       billing_address_collection: 'auto',
-      // Gelijk houden met shop.verzendlanden in src/data/site.js (feed en structured data).
-      // Zit er een gevulde poef in de wagen, dan kan Stripe enkel een adres in
-      // België of Nederland aanvaarden.
-      shipping_address_collection: { allowed_countries: gevuld.size ? VUL_LANDEN : LANDEN },
+      // Alleen het land dat de klant in het winkelmandje koos: de prijs hoort daarbij.
+      shipping_address_collection: { allowed_countries: [land] },
       shipping_options: [
-        { shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: 995, currency: 'eur' }, tax_behavior: 'inclusive', display_name: en ? 'Standard shipping (EU)' : 'Standaard verzending (EU)', delivery_estimate: { minimum: { unit: 'business_day', value: 2 }, maximum: { unit: 'business_day', value: 4 } } } },
+        { shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: tarieven[land], currency: 'eur' }, tax_behavior: 'inclusive', display_name: en ? 'Home delivery (DPD)' : 'Levering aan huis (DPD)', delivery_estimate: { minimum: { unit: 'business_day', value: 2 }, maximum: { unit: 'business_day', value: 4 } } } },
         // Gratis, maar alleen voor adressen in de provincie Antwerpen (postcode
         // 2000–2999). Stripe kan een optie niet per postcode verbergen; de
         // webhook markeert de bestelling als het adres er niet in ligt.
-        { shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: 0, currency: 'eur' }, tax_behavior: 'inclusive', display_name: en ? 'Free delivery — Antwerp province only (postcode 2000–2999)' : 'Gratis levering — alleen provincie Antwerpen (postcode 2000–2999)' } },
+        ...(land === 'BE' ? [{ shipping_rate_data: { type: 'fixed_amount', fixed_amount: { amount: 0, currency: 'eur' }, tax_behavior: 'inclusive', display_name: en ? 'Free delivery — Antwerp province only (postcode 2000–2999)' : 'Gratis levering — alleen provincie Antwerpen (postcode 2000–2999)' } }] : []),
       ],
     })
 

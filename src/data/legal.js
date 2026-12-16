@@ -1,4 +1,17 @@
 import { analytics } from './site.js'
+import { prijsGroepen, landNaam } from '../lib/verzending.js'
+
+const euroNl = (n) => '€ ' + n.toFixed(2).replace('.', ',')
+const lijstNl = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1] : l[0]
+/** "België: € 9,95 · Nederland en Luxemburg: € 10,95 · …" uit netlify/lib/verzending.json. */
+export const tarievenTekst = (taal = 'nl') => prijsGroepen()
+  .map((g) => {
+    const namen = g.landen.map((l) => landNaam(l, taal))
+    return taal === 'en'
+      ? `${namen.length > 1 ? namen.slice(0, -1).join(', ') + ' and ' + namen[namen.length - 1] : namen[0]}: € ${g.prijs.toFixed(2)}`
+      : `${lijstNl(namen)}: ${euroNl(g.prijs)}`
+  })
+  .join(' · ')
 
 /* ============================================================
    JURIDISCHE PAGINA'S — Atelier Nomàd
@@ -211,7 +224,9 @@ export const documenten = {
       {
         h: 'Verzendkosten',
         p: [
-          'Verzending binnen de EU kost € 9,95 per bestelling, ongeacht hoeveel stukken je bestelt. Het exacte bedrag zie je bij het afrekenen voordat je betaalt.',
+          'We versturen met DPD, levering aan huis. De verzendkosten hangen af van het land en gelden per bestelling, ongeacht hoeveel stukken je bestelt:',
+          tarievenTekst('nl') + '.',
+          'Kies je land in het winkelmandje: daar zie je meteen de verzendkosten en het totaal. Bij het afrekenen ligt dat land vast. Zit er een gevulde poef in je bestelling, dan kost de verzending naar Nederland € 13,95 (België blijft € 9,95).',
           'In de provincie Antwerpen (postcodes 2000–2999) leveren we gratis. Kies bij het afrekenen "Gratis levering — alleen provincie Antwerpen". Ligt je adres buiten de provincie, dan nemen we contact met je op.',
         ],
       },
@@ -226,7 +241,7 @@ export const documenten = {
         h: 'Levertijd',
         p: [
           'Alles ligt op voorraad, dus we versturen binnen twee tot vier werkdagen. Je krijgt een track & trace zodra het pakket onderweg is.',
-          'Poefs gaan standaard ongevuld de deur uit. Dat scheelt fors in volume, dus ook binnen Europa gaat het snel. Gevuld kan ook, voor € 9 extra, maar alleen bij levering in België of Nederland; de verzendkosten blijven dezelfde.',
+          'Poefs gaan standaard ongevuld de deur uit. Dat scheelt fors in volume, dus ook binnen Europa gaat het snel. Gevuld kan ook, voor € 9 extra, maar alleen bij levering in België of Nederland; naar Nederland kost de verzending dan € 13,95.',
         ],
       },
       {

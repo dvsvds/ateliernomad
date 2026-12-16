@@ -12,6 +12,7 @@ import { shop } from '../data/site.js'
 import { useCart } from '../context/CartContext.jsx'
 import { useVoorraad, STATUS_TEKST, STATUS_TEKST_EN } from '../context/VoorraadContext.jsx'
 import { useTaal, lokaal } from '../i18n.js'
+import { prijsGroepen } from '../lib/verzending.js'
 import { vertaalProduct } from '../data/vertaal.js'
 
 /* Zoektitel: wat mensen intypen ("marokkaanse poef", "berber kussen")
@@ -54,16 +55,17 @@ function productLd(product, verkocht, taal) {
         availability: verkocht ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         itemCondition: 'https://schema.org/NewCondition',
         seller: { '@id': `${SITE_URL}/#winkel` },
-        shippingDetails: {
+        // Eén blok per prijs (netlify/lib/verzending.json), met de landen erbij.
+        shippingDetails: prijsGroepen().map((g) => ({
           '@type': 'OfferShippingDetails',
-          shippingRate: { '@type': 'MonetaryAmount', value: shop.shippingCost.toFixed(2), currency: 'EUR' },
-          shippingDestination: shop.verzendlanden.map((land) => ({ '@type': 'DefinedRegion', addressCountry: land })),
+          shippingRate: { '@type': 'MonetaryAmount', value: g.prijs.toFixed(2), currency: 'EUR' },
+          shippingDestination: g.landen.map((land) => ({ '@type': 'DefinedRegion', addressCountry: land })),
           deliveryTime: {
             '@type': 'ShippingDeliveryTime',
             handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 1, unitCode: 'DAY' },
             transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 4, unitCode: 'DAY' },
           },
-        },
+        })),
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
           applicableCountry: shop.verzendlanden,
@@ -247,7 +249,7 @@ export default function Product() {
                 met src/data/site.js (shop) en de pagina Verzending & retour. */}
             <ul className="trust">
               <li><span className="trust__icon" aria-hidden>✦</span><span><b>{t(`Verzonden binnen ${shop.deliveryTime}`, 'Ships within 2–4 working days')}</b>{t(', met track & trace', ', with tracking')}</span></li>
-              <li><span className="trust__icon" aria-hidden>✦</span><span><b>{formatPrice(shop.shippingCost)} {t('verzending', 'shipping')}</b> {t('binnen de EU, per bestelling', 'within the EU, per order')}{shop.gratisAntwerpen && t(' — gratis in de provincie Antwerpen', ' — free in Antwerp province')}</span></li>
+              <li><span className="trust__icon" aria-hidden>✦</span><span><b>{t('Verzending vanaf', 'Shipping from')} {formatPrice(shop.shippingCost)}</b> {t('per bestelling, prijs per land in je winkelmandje', 'per order, price per country in your cart')}{shop.gratisAntwerpen && t(' — gratis in de provincie Antwerpen', ' — free in Antwerp province')}</span></li>
               <li><span className="trust__icon" aria-hidden>✦</span><span><b>{shop.returnDays} {t('dagen bedenktijd', 'days to return')}</b> — <Link to="/verzending" className="trust__link">{t('zo werkt retour', 'how returns work')}</Link></span></li>
               <li><span className="trust__icon" aria-hidden>✦</span><span><b>{t('Veilig betalen', 'Secure payment')}</b> {t('via Stripe', 'via Stripe')}</span></li>
             </ul>

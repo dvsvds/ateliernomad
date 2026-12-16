@@ -22,22 +22,22 @@ export const analytics = {
   ga4Id: 'G-54077HDHHF',
 }
 
+import tarief from '../../netlify/lib/verzending.json'
+
 /* Winkelinfo die op productpagina, winkelwagen en footer terugkomt.
-   Moet kloppen met netlify/functions/create-checkout-session.cjs
-   (verzendkosten) en met de pagina Verzending & retour (legal.js). */
+   Verzendkosten per land staan in netlify/lib/verzending.json (die lijst
+   gebruikt ook de betaalfunctie); zie src/lib/verzending.js. */
 export const shop = {
-  shippingCost: 9.95,          // per bestelling, binnen de EU
+  shippingCost: Math.min(...Object.values(tarief.standaard)) / 100, // laagste verzendprijs ("vanaf"), per bestelling
   gratisAntwerpen: true,
   vulPrijs: 9,                 // poef gevuld leveren: zoveel euro extra (scripts/sync-catalog.mjs zet dit ook in de serverprijslijst)       // gratis levering in de provincie Antwerpen (keuze bij het afrekenen)
   btwTarief: 0.21,             // Belgisch standaardtarief; prijzen zijn inclusief btw
   deliveryTime: '2–4 werkdagen',
   returnDays: 14,
-  // Landen waar Stripe naar laat verzenden. Moet gelijk blijven aan
-  // allowed_countries in netlify/functions/create-checkout-session.cjs.
-  // Gevulde poefs zijn groot en duur om ver te versturen: alleen hierheen.
-  // Moet gelijk blijven aan VUL_LANDEN in create-checkout-session.cjs.
-  vulLanden: ['BE', 'NL'],
-  verzendlanden: ['NL', 'BE', 'DE', 'FR', 'LU', 'AT', 'ES', 'IT', 'PT', 'DK', 'SE', 'FI', 'IE', 'HU'],
+  // Landen en prijzen komen uit netlify/lib/verzending.json. Gevulde poefs
+  // zijn groot en zwaar: alleen naar de landen onder "gevuld".
+  vulLanden: Object.keys(tarief.gevuld),
+  verzendlanden: Object.keys(tarief.standaard),
 }
 
 /* Betaalmethodes onderaan de site en bij het afrekenen.
@@ -81,7 +81,7 @@ export const faqs = [
   { q: 'Zijn alle stukken echt handgemaakt?', a: 'Ja. Elk stuk wordt met de hand vervaardigd door ambachtslieden in Marokko, volgens technieken die generaties lang zijn doorgegeven. Daardoor is geen enkel exemplaar exact hetzelfde — kleine variaties horen bij het ambacht.' },
   { q: 'Zijn de poefs uniek?', a: 'Onze boucherouite- en kapsa-poefs worden gemaakt van vintage Berberkleden. Elk patroon en kleurenspel is daardoor eenmalig — wat je op de foto ziet, is precies het stuk dat je ontvangt.' },
   { q: 'Hoe lang duurt de levering?', a: 'Omdat elke poef al op voorraad ligt, versturen we binnen 2–4 werkdagen. Je ontvangt altijd een track & trace. Ongevuld verzenden houdt het pakket klein, dus ook binnen Europa gaat het snel.' },
-  { q: 'Verzenden jullie internationaal?', a: 'We verzenden binnen heel Europa. Verzending binnen de EU kost € 9,95 per bestelling, hoeveel stukken je ook bestelt. In de provincie Antwerpen leveren we gratis. Voor bestemmingen buiten de EU kun je contact met ons opnemen.' },
+  { q: 'Verzenden jullie internationaal?', a: 'We verzenden binnen heel Europa. De verzendkosten hangen af van het land: van € 9,95 in België tot € 35,95 in Ierland, per bestelling, hoeveel stukken je ook bestelt. In je winkelmandje zie je meteen wat het kost. In de provincie Antwerpen leveren we gratis. Voor bestemmingen buiten de EU kun je contact met ons opnemen.' },
   { q: 'Worden de poefs gevuld geleverd?', a: 'Dat kies je zelf. Standaard ontvang je de poef als hoes, zonder vulling: dat houdt het pakket klein — een gevulde poef is vooral lucht. Wil je hem gevuld, kies dan op de productpagina "Gevuld" (€ 9 extra, alleen bij levering in België en Nederland). Zelf vullen doe je met bijvoorbeeld textielresten, oude kussens of vulkorrels; reken op ongeveer 100 liter per pouf. De hoes sluit met een rits.' },
   { q: 'Wat is jullie retourbeleid?', a: 'Niet helemaal tevreden? Je hebt 14 dagen bedenktijd na ontvangst, ook op unieke stukken. Mail ons met je bestelnummer en stuur het stuk ongebruikt en in de originele verpakking terug; alleen maatwerk op jouw vraag is uitgesloten.' },
 ]
