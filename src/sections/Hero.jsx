@@ -4,12 +4,16 @@ import { heroImages } from '../data/site.js'
 import { useTaal } from '../i18n.js'
 import useGehydrateerd from '../hooks/useGehydrateerd.js'
 import { actie, actieLoopt, totDatum } from '../lib/actie.js'
+import { kerstTijd } from '../lib/kerst.js'
+import Sterretjes from '../components/Sterretjes.jsx'
 
 export default function Hero() {
   const { t } = useTaal()
   const gehydrateerd = useGehydrateerd()
+  const kerst = gehydrateerd && kerstTijd()
   return (
     <section className="hero container">
+      {kerst && <Sterretjes />}
       {/* Actie (netlify/lib/actie.json): pas na het hydrateren, want de
           datum hoort niet in de vooraf gerenderde HTML. Verdwijnt vanzelf
           na de einddatum. */}
@@ -41,6 +45,11 @@ export default function Hero() {
               {t('Ons verhaal', 'Our story')} <span className="btn__icon" aria-hidden>&#8594;</span>
             </Link>
           </div>
+          {kerst && (
+            <p className="hero__kerst">
+              <Link to="/kerstcadeau" className="link-underline">{t('Op zoek naar een origineel kerstcadeau?', 'Looking for a unique Christmas gift?')}</Link>
+            </p>
+          )}
 
           <div className="hero__meta reveal" data-delay="4">
             <div><b>100%</b><span>{t('Handgemaakt', 'Handmade')}</span></div>
@@ -73,7 +82,7 @@ export default function Hero() {
           <div className="frame-sub" style={{ overflow: 'hidden' }}>
             <SmartImage src={heroImages.sub} alt={t('Marokkaanse Berber poef', 'Moroccan Berber pouf')} label={t('Berber poef', 'Berber pouf')} sublabel="" />
           </div>
-          <span className="hero__badge">{t('Vintage & uniek', 'Vintage & unique')}</span>
+          <span className="hero__badge">{kerst ? t('✦ Uniek kerstcadeau', '✦ A unique Christmas gift') : t('Vintage & uniek', 'Vintage & unique')}</span>
         </div>
       </div>
     </section>
